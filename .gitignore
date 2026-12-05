@@ -1,0 +1,6 @@
+.venv/
+code/
+paper/
+__pycache__/
+*.ckpt
+*.tmp
