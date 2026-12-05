@@ -34,3 +34,13 @@ installing another package (`patches/03`).
 | The trial run script dropped the last incomplete training batch; the authors' scripts keep it. | Keep it (drop only if it would hold a single graph). |
 | The authors' scripts create a learning-rate scheduler but never call it. | No scheduler is used. |
 | The authors' scripts default to 300 epochs; the article says 100. | Epochs are set explicitly for each run. |
+
+## 2026-12-05 - Step 4: prepared the experiment queue
+
+- Scope: graph-level regression on the DFG dataset, targets DSP, LUT, FF, CP;
+  models GraphSAGE, GCN and RGCN; 50 epochs, one seed.
+- Additional experiment: GraphSAGE trained with 50 % and 25 % of the training data (DSP and CP).
+  No experiment on the amount of training data was found in the article.
+- All four DFG datasets were loaded and a short timing run made before starting.
+- `repro/run_queue.ps1` runs the experiments in two parallel queues and can resume.
+- The computer is set to not sleep while plugged in.

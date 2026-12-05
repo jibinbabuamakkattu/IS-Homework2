@@ -21,3 +21,20 @@ Reproducing experiments from a scientific article: predicting FPGA resource use
 | `repro/` | Scripts that run the experiments |
 | `results/` | Results of the runs |
 | `logs/` | Terminal output |
+
+## How to run (Windows, PowerShell 7)
+
+```powershell
+git clone --depth 1 --filter=blob:none --sparse https://github.com/lydiawunan/HLS-Perf-Prediction-with-GNNs.git code
+git -C code sparse-checkout set GNN
+git -C code apply ../patches/01_pandas_master_csv.patch ../patches/02_torch_load.patch ../patches/03_unused_torch_scatter.patch
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Then, in two separate windows:
+
+```powershell
+.eproun_queue.ps1 -Lane A
+.eproun_queue.ps1 -Lane B
+```
