@@ -44,3 +44,17 @@ installing another package (`patches/03`).
 - All four DFG datasets were loaded and a short timing run made before starting.
 - `repro/run_queue.ps1` runs the experiments in two parallel queues and can resume.
 - The computer is set to not sleep while plugged in.
+
+## 2026-12-05 - Step 5: changed the plan for the additional experiment
+
+- The planned experiment (less training data) was replaced before any run: its direction is
+  easy to guess. New plan: compare sum, mean and max graph pooling (GraphSAGE, DSP and CP).
+  The article says "sum or mean pooling" and shows no comparison. To be confirmed with the lecturer.
+- The run queue is split into three parts: main (GraphSAGE, GCN), pooling, RGCN.
+
+## 2026-12-05 - Observation about the authors' model code
+
+- In `sage.py` the node representation sums the layer outputs `0 ... num_layer-1`, which leaves
+  out the output of the last convolution layer. Checked: with 5 layers, the 5th layer receives no
+  gradient. `rgcn.py` uses the same summing loop. The code is kept unchanged.
+- GraphSAGE does not use edge features (the edge encoder receives no gradient).

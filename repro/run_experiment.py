@@ -26,7 +26,7 @@ FEATURES = {"base": (features, ""), "infused": (features_binary, "_binary"), "ri
 
 
 def build_model(name, train_set, a):
-    kw = dict(num_tasks=1, num_layer=a.layers, emb_dim=a.hidden, drop_ratio=0.5)
+    kw = dict(num_tasks=1, num_layer=a.layers, emb_dim=a.hidden, drop_ratio=0.5, graph_pooling=a.pooling)
     if name == "rgcn":
         import rgcn
         return rgcn.Net(**kw), 0.001, 1e-5  # model, learning rate, weight decay (as in main_rgcn.py)
@@ -75,6 +75,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--train-fraction", type=float, default=1.0)
     ap.add_argument("--layers", type=int, default=5)
+    ap.add_argument("--pooling", choices=["sum", "mean", "max"], default="sum")  # sum is the code default
     ap.add_argument("--hidden", type=int, default=300)
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--threads", type=int, default=4)
@@ -120,7 +121,7 @@ def main():
                           "parameters": sum(p.numel() for p in model.parameters())}))
         return
 
-    tag = f"{a.model}_{a.graphs}_{a.target}_{a.approach}_s{a.seed}_f{int(a.train_fraction*100)}_L{a.layers}"
+    tag = f"{a.model}_{a.graphs}_{a.target}_{a.approach}_s{a.seed}_f{int(a.train_fraction*100)}_L{a.layers}" + ("" if a.pooling == "sum" else f"_{a.pooling}")
     out = HERE / a.out
     out.mkdir(parents=True, exist_ok=True)
     ckpt_path, curve_path = out / f"{tag}.ckpt", out / f"{tag}_curve.csv"

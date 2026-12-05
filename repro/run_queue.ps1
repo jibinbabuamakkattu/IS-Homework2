@@ -1,9 +1,11 @@
 # Runs one of two queues of experiments. Open two PowerShell 7 windows:
 #   .\repro\run_queue.ps1 -Lane A
 #   .\repro\run_queue.ps1 -Lane B
+# -Part main (default): GraphSAGE and GCN.  -Part pooling: additional experiment.  -Part rgcn: RGCN.
 # Progress is saved after every epoch, so running the same command again continues.
 param(
     [Parameter(Mandatory)][ValidateSet("A", "B")][string]$Lane,
+    [ValidateSet("main", "pooling", "rgcn")][string]$Part = "main",
     [int]$Epochs = 50
 )
 
@@ -14,33 +16,34 @@ $env:PYTHONUTF8 = "1"
 $env:PYTHONUNBUFFERED = "1"
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 
-# each entry: model, target, share of the training data
-$queues = @{
-    A = @(
-        @("sage", "dsp", 1.0), @("sage", "lut", 1.0),   # GraphSAGE
-        @("gcn", "dsp", 1.0), @("gcn", "lut", 1.0),     # GCN
-        @("sage", "dsp", 0.5), @("sage", "dsp", 0.25),  # additional: less training data
-        @("rgcn", "dsp", 1.0), @("rgcn", "lut", 1.0)    # RGCN last: can be stopped
-    )
-    B = @(
-        @("sage", "ff", 1.0), @("sage", "cp", 1.0),
-        @("gcn", "ff", 1.0), @("gcn", "cp", 1.0),
-        @("sage", "cp", 0.5), @("sage", "cp", 0.25),
-        @("rgcn", "ff", 1.0), @("rgcn", "cp", 1.0)
-    )
+# each entry: model, target, graph pooling
+$targets = @{ A = @("dsp", "lut"); B = @("ff", "cp") }
+$queue = @()
+if ($Part -eq "main") {
+    foreach ($model in "sage", "gcn") {
+        foreach ($name in $targets[$Lane]) { $queue += , @($model, $name, "sum") }
+    }
+}
+if ($Part -eq "rgcn") {
+    foreach ($name in $targets[$Lane]) { $queue += , @("rgcn", $name, "sum") }
+}
+if ($Part -eq "pooling") {
+    # sum pooling is already covered by the main runs
+    $name = @{ A = "dsp"; B = "cp" }[$Lane]
+    foreach ($method in "mean", "max") { $queue += , @("sage", $name, $method) }
 }
 
 $number = 0
-foreach ($run in $queues[$Lane]) {
-    $model, $target, $share = $run
+foreach ($run in $queue) {
+    $model, $target, $pooling = $run
     $number++
-    $title = "Lane $Lane, run $number of $($queues[$Lane].Count): $model $target, $([int]($share * 100))% of training data"
+    $title = "Lane $Lane, $Part run $number of $($queue.Count): $model $target, $pooling pooling"
     $Host.UI.RawUI.WindowTitle = $title
     "`n=== $title  ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))" | Tee-Object -FilePath $log -Append
     & $py (Join-Path $PSScriptRoot "run_experiment.py") --model $model --graphs dfg --target $target `
-        --out ../results --epochs $Epochs --train-fraction $share --threads 2 2>&1 | Tee-Object -FilePath $log -Append
+        --out ../results --epochs $Epochs --pooling $pooling --threads 2 2>&1 | Tee-Object -FilePath $log -Append
     if ($LASTEXITCODE -ne 0) {
         "FAILED (exit code $LASTEXITCODE): $title" | Tee-Object -FilePath $log -Append
     }
 }
-"`nLane $Lane finished  ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))" | Tee-Object -FilePath $log -Append
+"`nLane $Lane ($Part) finished  ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))" | Tee-Object -FilePath $log -Append
