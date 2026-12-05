@@ -26,6 +26,8 @@ Reproducing experiments from a scientific article: predicting FPGA resource use
 
 ```powershell
 git clone --depth 1 --filter=blob:none --sparse https://github.com/lydiawunan/HLS-Perf-Prediction-with-GNNs.git code
+git -C code fetch --depth 1 origin d751eb9349f2bf3671046a158004fd0500469e3b
+git -C code checkout d751eb9349f2bf3671046a158004fd0500469e3b
 git -C code sparse-checkout set GNN
 git -C code apply ../patches/01_pandas_master_csv.patch ../patches/02_torch_load.patch ../patches/03_unused_torch_scatter.patch
 python -m venv .venv
