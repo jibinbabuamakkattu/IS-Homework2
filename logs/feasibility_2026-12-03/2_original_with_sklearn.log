@@ -1,0 +1,21 @@
+E:\JB\VILNIUS\Intelligent systems\Homework2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Processing...
+Traceback (most recent call last):
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\code\GNN\main_rgcn.py", line 186, in <module>
+    main()
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\code\GNN\main_rgcn.py", line 97, in main
+    dataset = PygGraphPropPredDataset(name = args.dataset)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\code\GNN\dataset_pyg.py", line 58, in __init__
+    super(PygGraphPropPredDataset, self).__init__(self.root, transform, pre_transform)
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\.venv\Lib\site-packages\torch_geometric\data\in_memory_dataset.py", line 81, in __init__
+    super().__init__(root, transform, pre_transform, pre_filter, log,
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\.venv\Lib\site-packages\torch_geometric\data\dataset.py", line 116, in __init__
+    self._process()
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\.venv\Lib\site-packages\torch_geometric\data\dataset.py", line 266, in _process
+    self.process()
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\code\GNN\dataset_pyg.py", line 106, in process
+    additional_node_files = self.meta_info['additional node files'].split(',')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'split'

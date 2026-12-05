@@ -1,0 +1,30 @@
+E:\JB\VILNIUS\Intelligent systems\Homework2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Processing...
+Loading necessary files...
+This might take a while.
+Processing graphs...
+  0%|          | 0/19120 [00:00<?, ?it/s]100%|██████████| 19120/19120 [00:00<00:00, 446799.19it/s]
+Converting graphs into PyG objects...
+  0%|          | 0/19120 [00:00<?, ?it/s] 26%|██▋       | 5028/19120 [00:00<00:00, 50026.71it/s] 52%|█████▏    | 10031/19120 [00:00<00:00, 33309.40it/s] 85%|████████▌ | 16284/19120 [00:00<00:00, 43739.16it/s]100%|██████████| 19120/19120 [00:00<00:00, 43825.45it/s]
+E:\JB\VILNIUS\Intelligent systems\Homework2\code\GNN\dataset_pyg.py:137: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:214.)
+  g.y = torch.from_numpy(graph_label[i]).view(1,-1).to(torch.float32)
+Done!
+Saving...
+Traceback (most recent call last):
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\code\GNN\main_rgcn.py", line 186, in <module>
+    main()
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\code\GNN\main_rgcn.py", line 97, in main
+    dataset = PygGraphPropPredDataset(name = args.dataset)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\code\GNN\dataset_pyg.py", line 60, in __init__
+    self.data, self.slices = torch.load(self.processed_paths[0])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\.venv\Lib\site-packages\torch\serialization.py", line 1615, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL torch_geometric.data.data.DataEdgeAttr was not an allowed global by default. Please use `torch.serialization.add_safe_globals([torch_geometric.data.data.DataEdgeAttr])` or the `torch.serialization.safe_globals([torch_geometric.data.data.DataEdgeAttr])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.

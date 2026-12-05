@@ -1,0 +1,8 @@
+E:\JB\VILNIUS\Intelligent systems\Homework2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Traceback (most recent call last):
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\code\GNN\main_rgcn.py", line 18, in <module>
+    from evaluate import Evaluator
+  File "E:\JB\VILNIUS\Intelligent systems\Homework2\code\GNN\evaluate.py", line 1, in <module>
+    from sklearn.metrics import roc_auc_score, average_precision_score
+ModuleNotFoundError: No module named 'sklearn'
