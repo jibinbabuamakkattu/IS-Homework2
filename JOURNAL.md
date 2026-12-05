@@ -25,3 +25,12 @@ before this project was set up. Logs: `logs/feasibility_2026-12-03/`.
 
 Also, `gnn.py` imports `torch_scatter` without using it. The line was removed instead of
 installing another package (`patches/03`).
+
+## 2026-12-05 - Step 3: checked the run script against the authors' scripts
+
+| Difference found | Action |
+|---|---|
+| The trial run script used learning rate 0.001 for GraphSAGE; `main_sage.py` uses 0.0005. | Corrected. Trial results for GraphSAGE are not used. |
+| The trial run script dropped the last incomplete training batch; the authors' scripts keep it. | Keep it (drop only if it would hold a single graph). |
+| The authors' scripts create a learning-rate scheduler but never call it. | No scheduler is used. |
+| The authors' scripts default to 300 epochs; the article says 100. | Epochs are set explicitly for each run. |

@@ -29,7 +29,7 @@ def build_model(name, train_set, a):
     kw = dict(num_tasks=1, num_layer=a.layers, emb_dim=a.hidden, drop_ratio=0.5)
     if name == "rgcn":
         import rgcn
-        return rgcn.Net(**kw), 1e-5
+        return rgcn.Net(**kw), 0.001, 1e-5  # model, learning rate, weight decay (as in main_rgcn.py)
     if name == "pna":
         import pna
         deg = torch.zeros(80, dtype=torch.long)
@@ -39,12 +39,12 @@ def build_model(name, train_set, a):
             if h.numel() > deg.numel():
                 deg = torch.cat([deg, torch.zeros(h.numel() - deg.numel(), dtype=torch.long)])
             deg[: h.numel()] += h
-        return pna.Net(deg=deg, **kw), 0.0
+        return pna.Net(deg=deg, **kw), 0.001, 0.0
     if name == "sage":
         import sage
-        return sage.Net(**kw), 0.0
+        return sage.Net(**kw), 0.0005, 0.0  # as in main_sage.py
     from gnn import GNN
-    return GNN(gnn_type=name, virtual_node=False, **kw), 0.0
+    return GNN(gnn_type=name, virtual_node=False, **kw), 0.001, 0.0  # as in main_gnn.py
 
 
 @torch.no_grad()
@@ -97,12 +97,13 @@ def main():
         order = torch.randperm(len(train_idx), generator=torch.Generator().manual_seed(a.seed))
         train_idx = train_idx[order[: int(a.train_fraction * len(train_idx))]]
     train_set = dataset[train_idx]
-    train_loader = DataLoader(train_set, batch_size=a.batch_size, shuffle=True, drop_last=True)
+    train_loader = DataLoader(train_set, batch_size=a.batch_size, shuffle=True,
+                              drop_last=len(train_set) % a.batch_size == 1)  # a batch of one graph would fail
     valid_loader = DataLoader(dataset[split["valid"]], batch_size=64)
     test_loader = DataLoader(dataset[split["test"]], batch_size=64)
 
-    model, weight_decay = build_model(a.model, train_set, a)
-    optimizer = torch.optim.Adam(model.parameters(), lr=0.001, weight_decay=weight_decay)
+    model, learning_rate, weight_decay = build_model(a.model, train_set, a)
+    optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
     loss_fn = torch.nn.MSELoss()
 
     if a.bench_batches:
