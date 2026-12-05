@@ -1,0 +1,13 @@
+diff --git a/GNN/dataset_pyg.py b/GNN/dataset_pyg.py
+index 580f354..1f11f89 100644
+--- a/GNN/dataset_pyg.py
++++ b/GNN/dataset_pyg.py
+@@ -57,7 +57,7 @@ class PygGraphPropPredDataset(InMemoryDataset):
+ 
+         super(PygGraphPropPredDataset, self).__init__(self.root, transform, pre_transform)
+ 
+-        self.data, self.slices = torch.load(self.processed_paths[0])
++        self.data, self.slices = torch.load(self.processed_paths[0], weights_only=False)
+ 
+     def get_idx_split(self, split_type = None):
+         if split_type is None:
