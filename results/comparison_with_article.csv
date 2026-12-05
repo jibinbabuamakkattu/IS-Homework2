@@ -1,0 +1,9 @@
+model,target,article_mape,my_mape,difference,my_median_error,best_epoch
+sage,dsp,15.18,17.66,2.48,12.53,41
+gcn,dsp,16.31,19.01,2.7,12.39,21
+sage,lut,14.01,48.82,34.81,7.57,48
+gcn,lut,16.49,62.38,45.89,9.17,41
+sage,ff,17.11,51.96,34.85,8.76,48
+gcn,ff,21.27,57.82,36.55,10.08,48
+sage,cp,6.12,6.67,0.55,3.76,47
+gcn,cp,6.12,6.79,0.67,3.63,50

@@ -1,0 +1,294 @@
+
+=== Lane A, main run 1 of 4: sage dsp, sum pooling  (2026-12-05 10.13)
+epoch   1  train_mse   42.1635  valid_mape    38.94%  valid_rmse 4.5398  109s
+epoch   2  train_mse   18.2611  valid_mape    31.27%  valid_rmse 3.4600  136s
+epoch   3  train_mse   16.1782  valid_mape    34.25%  valid_rmse 3.8419  135s
+epoch   4  train_mse   16.0218  valid_mape    30.84%  valid_rmse 3.7094  135s
+epoch   5  train_mse   14.4060  valid_mape    25.14%  valid_rmse 2.8212  136s
+epoch   6  train_mse   13.3834  valid_mape    26.56%  valid_rmse 3.0897  122s
+epoch   7  train_mse   13.6249  valid_mape    29.55%  valid_rmse 3.7320  109s
+epoch   8  train_mse   13.2429  valid_mape    25.00%  valid_rmse 2.3191  106s
+epoch   9  train_mse   12.3428  valid_mape    22.73%  valid_rmse 2.4443  112s
+epoch  10  train_mse   12.6283  valid_mape    23.87%  valid_rmse 2.7624  108s
+epoch  11  train_mse   11.9937  valid_mape    20.19%  valid_rmse 2.3778  107s
+epoch  12  train_mse   11.6998  valid_mape    23.61%  valid_rmse 2.4797  107s
+epoch  13  train_mse   10.9966  valid_mape    22.06%  valid_rmse 2.4731  106s
+epoch  14  train_mse   11.4094  valid_mape    21.64%  valid_rmse 2.0860  107s
+epoch  15  train_mse   11.0922  valid_mape    23.58%  valid_rmse 2.5753  106s
+epoch  16  train_mse   10.8922  valid_mape    24.76%  valid_rmse 2.1661  115s
+epoch  17  train_mse   10.8986  valid_mape    21.29%  valid_rmse 2.5561  115s
+epoch  18  train_mse   11.0683  valid_mape    22.68%  valid_rmse 2.6083  111s
+epoch  19  train_mse   10.6382  valid_mape    20.42%  valid_rmse 2.4048  113s
+epoch  20  train_mse   10.6897  valid_mape    19.21%  valid_rmse 2.2261  112s
+epoch  21  train_mse   10.4746  valid_mape    25.04%  valid_rmse 2.1225  115s
+epoch  22  train_mse   10.6062  valid_mape    24.27%  valid_rmse 2.5655  113s
+epoch  23  train_mse   10.1334  valid_mape    22.00%  valid_rmse 2.4383  114s
+epoch  24  train_mse    9.4319  valid_mape    20.57%  valid_rmse 2.0579  111s
+epoch  25  train_mse    9.6221  valid_mape    22.87%  valid_rmse 1.9998  109s
+epoch  26  train_mse    9.8435  valid_mape    22.50%  valid_rmse 2.0451  110s
+epoch  27  train_mse    9.2262  valid_mape    19.48%  valid_rmse 2.0783  115s
+epoch  28  train_mse    9.9874  valid_mape    24.17%  valid_rmse 2.4895  112s
+epoch  29  train_mse    8.9633  valid_mape    24.75%  valid_rmse 2.5712  112s
+epoch  30  train_mse    9.1914  valid_mape    19.74%  valid_rmse 2.3014  111s
+epoch  31  train_mse    8.9108  valid_mape    18.50%  valid_rmse 2.0315  111s
+epoch  32  train_mse    9.2522  valid_mape    19.01%  valid_rmse 2.1173  110s
+epoch  33  train_mse    8.6175  valid_mape    21.92%  valid_rmse 2.2098  108s
+epoch  34  train_mse    9.1109  valid_mape    22.13%  valid_rmse 2.0329  108s
+epoch  35  train_mse    8.4434  valid_mape    22.52%  valid_rmse 2.3026  108s
+epoch  36  train_mse    8.6592  valid_mape    19.77%  valid_rmse 2.2517  109s
+epoch  37  train_mse    8.3704  valid_mape    20.47%  valid_rmse 2.2436  107s
+epoch  38  train_mse    8.5803  valid_mape    22.26%  valid_rmse 2.0832  108s
+epoch  39  train_mse    8.5798  valid_mape    19.70%  valid_rmse 2.3280  108s
+epoch  40  train_mse    8.3741  valid_mape    21.42%  valid_rmse 2.1327  113s
+epoch  41  train_mse    8.2547  valid_mape    17.74%  valid_rmse 1.9583  110s
+epoch  42  train_mse    7.9020  valid_mape    18.53%  valid_rmse 2.1252  110s
+epoch  43  train_mse    8.1439  valid_mape    20.48%  valid_rmse 2.4698  114s
+epoch  44  train_mse    7.9438  valid_mape    20.52%  valid_rmse 2.0194  111s
+epoch  45  train_mse    8.1484  valid_mape    18.40%  valid_rmse 2.0308  113s
+epoch  46  train_mse    7.5878  valid_mape    17.68%  valid_rmse 2.0382  111s
+epoch  47  train_mse    7.6351  valid_mape    20.97%  valid_rmse 2.0661  111s
+epoch  48  train_mse    7.5718  valid_mape    20.24%  valid_rmse 1.9822  109s
+epoch  49  train_mse    8.0225  valid_mape    21.84%  valid_rmse 2.3171  111s
+epoch  50  train_mse    7.4870  valid_mape    22.55%  valid_rmse 2.1564  110s
+{
+  "model": "sage",
+  "graphs": "dfg",
+  "target": "dsp",
+  "approach": "base",
+  "epochs": 50,
+  "seed": 0,
+  "train_fraction": 1.0,
+  "layers": 5,
+  "pooling": "sum",
+  "hidden": 300,
+  "batch_size": 32,
+  "threads": 2,
+  "out": "../results",
+  "best_epoch": 41,
+  "test_mape": 17.664350712909382,
+  "test_mae": 1.3193715734087772,
+  "test_rmse": 2.076969739235796,
+  "test_zero_targets_excluded": 300,
+  "test_n": 1912
+}
+
+=== Lane A, main run 2 of 4: sage lut, sum pooling  (2026-12-05 11.47)
+epoch   1  train_mse    1.1284  valid_mape   103.21%  valid_rmse 1.1294  125s
+epoch   2  train_mse    0.5872  valid_mape   153.46%  valid_rmse 0.8213  118s
+epoch   3  train_mse    0.4281  valid_mape    91.55%  valid_rmse 0.6746  117s
+epoch   4  train_mse    0.3827  valid_mape   101.71%  valid_rmse 0.4596  115s
+epoch   5  train_mse    0.3472  valid_mape    84.79%  valid_rmse 0.5702  110s
+epoch   6  train_mse    0.3290  valid_mape   136.44%  valid_rmse 0.4240  114s
+epoch   7  train_mse    0.3271  valid_mape   102.06%  valid_rmse 0.5296  118s
+epoch   8  train_mse    0.3076  valid_mape   103.68%  valid_rmse 0.5093  112s
+epoch   9  train_mse    0.3166  valid_mape    96.23%  valid_rmse 0.4715  113s
+epoch  10  train_mse    0.2996  valid_mape   151.06%  valid_rmse 0.5348  118s
+epoch  11  train_mse    0.3168  valid_mape    84.05%  valid_rmse 0.4555  117s
+epoch  12  train_mse    0.2899  valid_mape   154.42%  valid_rmse 0.4187  121s
+epoch  13  train_mse    0.2824  valid_mape    94.50%  valid_rmse 0.4244  116s
+epoch  14  train_mse    0.2783  valid_mape    95.29%  valid_rmse 0.4073  120s
+epoch  15  train_mse    0.2821  valid_mape    86.89%  valid_rmse 0.3994  116s
+epoch  16  train_mse    0.2841  valid_mape    92.23%  valid_rmse 0.4340  117s
+epoch  17  train_mse    0.2658  valid_mape    78.93%  valid_rmse 0.4367  117s
+epoch  18  train_mse    0.2650  valid_mape   164.04%  valid_rmse 0.4141  117s
+epoch  19  train_mse    0.2604  valid_mape    83.23%  valid_rmse 0.4694  116s
+epoch  20  train_mse    0.2510  valid_mape    84.66%  valid_rmse 0.4705  116s
+epoch  21  train_mse    0.2505  valid_mape   137.26%  valid_rmse 0.4012  114s
+epoch  22  train_mse    0.2578  valid_mape    93.34%  valid_rmse 0.3971  114s
+epoch  23  train_mse    0.2486  valid_mape   144.97%  valid_rmse 0.4446  118s
+epoch  24  train_mse    0.2603  valid_mape    79.26%  valid_rmse 0.3628  118s
+epoch  25  train_mse    0.2397  valid_mape    90.93%  valid_rmse 0.3776  118s
+epoch  26  train_mse    0.2342  valid_mape   103.83%  valid_rmse 0.3753  116s
+epoch  27  train_mse    0.2331  valid_mape    75.87%  valid_rmse 0.3533  115s
+epoch  28  train_mse    0.2383  valid_mape    77.81%  valid_rmse 0.4137  118s
+epoch  29  train_mse    0.2212  valid_mape   155.42%  valid_rmse 0.3770  117s
+epoch  30  train_mse    0.2317  valid_mape    96.39%  valid_rmse 0.3709  116s
+epoch  31  train_mse    0.2357  valid_mape   102.27%  valid_rmse 0.3895  114s
+epoch  32  train_mse    0.2329  valid_mape    77.52%  valid_rmse 0.3602  118s
+epoch  33  train_mse    0.2506  valid_mape    82.48%  valid_rmse 0.4514  118s
+epoch  34  train_mse    0.2301  valid_mape    76.46%  valid_rmse 0.3592  113s
+epoch  35  train_mse    0.2259  valid_mape   142.86%  valid_rmse 0.3675  117s
+epoch  36  train_mse    0.2287  valid_mape    75.36%  valid_rmse 0.3659  116s
+epoch  37  train_mse    0.2200  valid_mape    83.80%  valid_rmse 0.4258  117s
+epoch  38  train_mse    0.2195  valid_mape    94.17%  valid_rmse 0.3565  117s
+epoch  39  train_mse    0.2294  valid_mape    89.80%  valid_rmse 0.3963  117s
+epoch  40  train_mse    0.2248  valid_mape    91.46%  valid_rmse 0.4180  140s
+epoch  41  train_mse    0.2229  valid_mape    75.89%  valid_rmse 0.3943  140s
+epoch  42  train_mse    0.2310  valid_mape    95.05%  valid_rmse 0.4013  139s
+epoch  43  train_mse    0.2229  valid_mape    76.34%  valid_rmse 0.3875  135s
+epoch  44  train_mse    0.2321  valid_mape    90.31%  valid_rmse 0.3845  136s
+epoch  45  train_mse    0.2192  valid_mape    80.44%  valid_rmse 0.3745  136s
+epoch  46  train_mse    0.2194  valid_mape    91.32%  valid_rmse 0.3701  136s
+epoch  47  train_mse    0.2057  valid_mape   129.53%  valid_rmse 0.3769  136s
+epoch  48  train_mse    0.2228  valid_mape    98.44%  valid_rmse 0.3392  135s
+epoch  49  train_mse    0.2171  valid_mape    80.00%  valid_rmse 0.3762  147s
+epoch  50  train_mse    0.2151  valid_mape   105.23%  valid_rmse 0.3806  137s
+{
+  "model": "sage",
+  "graphs": "dfg",
+  "target": "lut",
+  "approach": "base",
+  "epochs": 50,
+  "seed": 0,
+  "train_fraction": 1.0,
+  "layers": 5,
+  "pooling": "sum",
+  "hidden": 300,
+  "batch_size": 32,
+  "threads": 2,
+  "out": "../results",
+  "best_epoch": 48,
+  "test_mape": 48.823220484514366,
+  "test_mae": 0.14839762485138955,
+  "test_rmse": 0.2960585963552078,
+  "test_zero_targets_excluded": 0,
+  "test_n": 1912
+}
+
+=== Lane A, main run 3 of 4: gcn dsp, sum pooling  (2026-12-05 13.29)
+epoch   1  train_mse   30.2157  valid_mape    42.88%  valid_rmse 4.8591  131s
+epoch   2  train_mse   16.5558  valid_mape    37.31%  valid_rmse 3.9098  127s
+epoch   3  train_mse   15.3846  valid_mape    25.01%  valid_rmse 2.9200  127s
+epoch   4  train_mse   13.4707  valid_mape    28.08%  valid_rmse 3.1737  126s
+epoch   5  train_mse   13.5839  valid_mape    23.45%  valid_rmse 2.9812  121s
+epoch   6  train_mse   12.5447  valid_mape    23.15%  valid_rmse 3.0579  122s
+epoch   7  train_mse   12.2017  valid_mape    23.26%  valid_rmse 2.5974  123s
+epoch   8  train_mse   12.0627  valid_mape    20.77%  valid_rmse 2.4388  122s
+epoch   9  train_mse   11.0053  valid_mape    20.64%  valid_rmse 2.7879  122s
+epoch  10  train_mse   11.7965  valid_mape    22.25%  valid_rmse 2.1939  123s
+epoch  11  train_mse   11.3082  valid_mape    19.28%  valid_rmse 2.0373  125s
+epoch  12  train_mse   11.0131  valid_mape    25.17%  valid_rmse 3.0758  123s
+epoch  13  train_mse   11.1289  valid_mape    25.08%  valid_rmse 3.3743  126s
+epoch  14  train_mse   10.9283  valid_mape    20.20%  valid_rmse 2.0580  125s
+epoch  15  train_mse   11.1776  valid_mape    23.83%  valid_rmse 2.6002  126s
+epoch  16  train_mse   10.1820  valid_mape    20.15%  valid_rmse 2.5353  125s
+epoch  17  train_mse    9.9727  valid_mape    20.45%  valid_rmse 2.1961  126s
+epoch  18  train_mse   10.9954  valid_mape    18.06%  valid_rmse 2.2589  126s
+epoch  19  train_mse   10.0835  valid_mape    22.38%  valid_rmse 2.5732  133s
+epoch  20  train_mse    9.5428  valid_mape    20.94%  valid_rmse 1.9409  120s
+epoch  21  train_mse    9.6749  valid_mape    19.24%  valid_rmse 1.8730  118s
+epoch  22  train_mse    9.7561  valid_mape    25.47%  valid_rmse 2.6146  118s
+epoch  23  train_mse    9.6255  valid_mape    19.24%  valid_rmse 2.3880  117s
+epoch  24  train_mse    9.8113  valid_mape    25.10%  valid_rmse 2.7522  117s
+epoch  25  train_mse    9.3897  valid_mape    19.65%  valid_rmse 1.9282  118s
+epoch  26  train_mse    9.6447  valid_mape    20.91%  valid_rmse 1.9423  117s
+epoch  27  train_mse    9.4897  valid_mape    22.53%  valid_rmse 2.5957  118s
+epoch  28  train_mse    9.1425  valid_mape    20.18%  valid_rmse 2.2733  125s
+epoch  29  train_mse    9.0112  valid_mape    21.85%  valid_rmse 2.6339  124s
+epoch  30  train_mse    9.0940  valid_mape    23.42%  valid_rmse 3.0003  171s
+epoch  31  train_mse    8.9407  valid_mape    17.98%  valid_rmse 2.2793  126s
+epoch  32  train_mse    9.0204  valid_mape    19.54%  valid_rmse 2.0408  117s
+epoch  33  train_mse    8.8873  valid_mape    18.69%  valid_rmse 2.4597  117s
+epoch  34  train_mse    8.3782  valid_mape    22.08%  valid_rmse 2.2246  118s
+epoch  35  train_mse    8.8650  valid_mape    23.87%  valid_rmse 2.4454  117s
+epoch  36  train_mse    8.5308  valid_mape    19.40%  valid_rmse 2.2975  119s
+epoch  37  train_mse    8.1502  valid_mape    20.91%  valid_rmse 2.0564  117s
+epoch  38  train_mse    8.3999  valid_mape    24.41%  valid_rmse 2.3995  117s
+epoch  39  train_mse    8.3044  valid_mape    22.20%  valid_rmse 2.7782  117s
+epoch  40  train_mse    8.1651  valid_mape    19.68%  valid_rmse 2.1800  117s
+epoch  41  train_mse    8.4660  valid_mape    21.52%  valid_rmse 2.1453  116s
+epoch  42  train_mse    7.8509  valid_mape    20.67%  valid_rmse 2.1047  117s
+epoch  43  train_mse    8.3883  valid_mape    22.00%  valid_rmse 2.5157  119s
+epoch  44  train_mse    8.0111  valid_mape    24.42%  valid_rmse 2.4953  117s
+epoch  45  train_mse    7.9744  valid_mape    24.28%  valid_rmse 2.6237  119s
+epoch  46  train_mse    7.3769  valid_mape    18.68%  valid_rmse 2.0900  125s
+epoch  47  train_mse    7.5840  valid_mape    19.96%  valid_rmse 2.4033  123s
+epoch  48  train_mse    7.6356  valid_mape    24.69%  valid_rmse 2.8235  120s
+epoch  49  train_mse    7.8228  valid_mape    20.40%  valid_rmse 2.6907  120s
+epoch  50  train_mse    7.7307  valid_mape    21.31%  valid_rmse 2.3868  120s
+{
+  "model": "gcn",
+  "graphs": "dfg",
+  "target": "dsp",
+  "approach": "base",
+  "epochs": 50,
+  "seed": 0,
+  "train_fraction": 1.0,
+  "layers": 5,
+  "pooling": "sum",
+  "hidden": 300,
+  "batch_size": 32,
+  "threads": 2,
+  "out": "../results",
+  "best_epoch": 21,
+  "test_mape": 19.00847448798188,
+  "test_mae": 1.2658915162148834,
+  "test_rmse": 2.052420253573385,
+  "test_zero_targets_excluded": 300,
+  "test_n": 1912
+}
+
+=== Lane A, main run 4 of 4: gcn lut, sum pooling  (2026-12-05 15.11)
+epoch   1  train_mse    0.8473  valid_mape   127.57%  valid_rmse 0.8087  125s
+epoch   2  train_mse    0.4214  valid_mape    88.14%  valid_rmse 0.6550  123s
+epoch   3  train_mse    0.3905  valid_mape    88.35%  valid_rmse 0.8360  122s
+epoch   4  train_mse    0.3735  valid_mape    82.31%  valid_rmse 0.4584  123s
+epoch   5  train_mse    0.3494  valid_mape    89.80%  valid_rmse 0.6599  126s
+epoch   6  train_mse    0.3347  valid_mape    85.50%  valid_rmse 0.4618  122s
+epoch   7  train_mse    0.3144  valid_mape    88.37%  valid_rmse 0.5073  122s
+epoch   8  train_mse    0.3099  valid_mape   121.88%  valid_rmse 0.5405  122s
+epoch   9  train_mse    0.3094  valid_mape   185.73%  valid_rmse 0.5418  121s
+epoch  10  train_mse    0.2948  valid_mape   137.79%  valid_rmse 0.3854  119s
+epoch  11  train_mse    0.2921  valid_mape    85.92%  valid_rmse 0.4995  120s
+epoch  12  train_mse    0.2833  valid_mape    81.31%  valid_rmse 0.4613  120s
+epoch  13  train_mse    0.2887  valid_mape   103.82%  valid_rmse 0.4502  120s
+epoch  14  train_mse    0.2896  valid_mape   121.65%  valid_rmse 0.4776  120s
+epoch  15  train_mse    0.2832  valid_mape    84.43%  valid_rmse 0.3936  121s
+epoch  16  train_mse    0.2745  valid_mape   109.68%  valid_rmse 0.3892  120s
+epoch  17  train_mse    0.2675  valid_mape    97.80%  valid_rmse 0.4162  120s
+epoch  18  train_mse    0.2555  valid_mape    83.17%  valid_rmse 0.4693  120s
+epoch  19  train_mse    0.2490  valid_mape    97.87%  valid_rmse 0.3710  120s
+epoch  20  train_mse    0.2737  valid_mape   126.04%  valid_rmse 0.3719  121s
+epoch  21  train_mse    0.2467  valid_mape    92.54%  valid_rmse 0.4234  123s
+epoch  22  train_mse    0.2606  valid_mape   118.89%  valid_rmse 0.4472  122s
+epoch  23  train_mse    0.2526  valid_mape    86.29%  valid_rmse 0.4110  122s
+epoch  24  train_mse    0.2539  valid_mape   116.96%  valid_rmse 0.3720  122s
+epoch  25  train_mse    0.2394  valid_mape    78.32%  valid_rmse 0.4143  120s
+epoch  26  train_mse    0.2612  valid_mape   119.39%  valid_rmse 0.3759  123s
+epoch  27  train_mse    0.2305  valid_mape   136.55%  valid_rmse 0.4232  123s
+epoch  28  train_mse    0.2400  valid_mape    89.31%  valid_rmse 0.3819  121s
+epoch  29  train_mse    0.2337  valid_mape    81.48%  valid_rmse 0.4336  122s
+epoch  30  train_mse    0.2271  valid_mape    89.72%  valid_rmse 0.3956  122s
+epoch  31  train_mse    0.2279  valid_mape    83.45%  valid_rmse 0.4670  122s
+epoch  32  train_mse    0.2274  valid_mape    86.09%  valid_rmse 0.4248  122s
+epoch  33  train_mse    0.2339  valid_mape   118.10%  valid_rmse 0.3774  121s
+epoch  34  train_mse    0.2373  valid_mape    82.59%  valid_rmse 0.4658  121s
+epoch  35  train_mse    0.2174  valid_mape   132.10%  valid_rmse 0.3906  121s
+epoch  36  train_mse    0.2293  valid_mape    88.28%  valid_rmse 0.4263  121s
+epoch  37  train_mse    0.2286  valid_mape   132.37%  valid_rmse 0.3842  124s
+epoch  38  train_mse    0.2245  valid_mape   133.09%  valid_rmse 0.4223  121s
+epoch  39  train_mse    0.2239  valid_mape    84.39%  valid_rmse 0.4445  120s
+epoch  40  train_mse    0.2336  valid_mape   127.07%  valid_rmse 0.5009  138s
+epoch  41  train_mse    0.2367  valid_mape   109.13%  valid_rmse 0.3568  122s
+epoch  42  train_mse    0.2216  valid_mape    79.99%  valid_rmse 0.3613  120s
+epoch  43  train_mse    0.2232  valid_mape   103.68%  valid_rmse 0.4896  119s
+epoch  44  train_mse    0.2055  valid_mape    80.88%  valid_rmse 0.4463  117s
+epoch  45  train_mse    0.2179  valid_mape    80.80%  valid_rmse 0.3835  119s
+epoch  46  train_mse    0.2158  valid_mape   148.49%  valid_rmse 0.4077  118s
+epoch  47  train_mse    0.2269  valid_mape    93.95%  valid_rmse 0.4281  119s
+epoch  48  train_mse    0.2131  valid_mape    87.86%  valid_rmse 0.3573  82s
+epoch  49  train_mse    0.2174  valid_mape   115.78%  valid_rmse 0.4181  82s
+epoch  50  train_mse    0.2076  valid_mape   104.31%  valid_rmse 0.4116  82s
+{
+  "model": "gcn",
+  "graphs": "dfg",
+  "target": "lut",
+  "approach": "base",
+  "epochs": 50,
+  "seed": 0,
+  "train_fraction": 1.0,
+  "layers": 5,
+  "pooling": "sum",
+  "hidden": 300,
+  "batch_size": 32,
+  "threads": 2,
+  "out": "../results",
+  "best_epoch": 41,
+  "test_mape": 62.37788440529207,
+  "test_mae": 0.17638101981330281,
+  "test_rmse": 0.3227879321360003,
+  "test_zero_targets_excluded": 0,
+  "test_n": 1912
+}
+
+Lane A (main) finished  (2026-12-05 16.50)

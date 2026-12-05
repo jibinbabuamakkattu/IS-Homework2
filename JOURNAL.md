@@ -58,3 +58,33 @@ installing another package (`patches/03`).
   out the output of the last convolution layer. Checked: with 5 layers, the 5th layer receives no
   gradient. `rgcn.py` uses the same summing loop. The code is kept unchanged.
 - GraphSAGE does not use edge features (the edge encoder receives no gradient).
+
+## 2026-12-05 - Step 6: main runs (GraphSAGE and GCN)
+
+- Starting `.\repro\run_queue.ps1 -Lane A` from Command Prompt only opened the script as a
+  text file. Solution: `pwsh -ExecutionPolicy Bypass -File .\repro\run_queue.ps1 -Lane A`.
+- Two queues in parallel, 10:13 to 16:50; all 8 runs finished (about 80 to 170 s per epoch).
+- Test MAPE in %; article values are Table 2, DFG:
+
+| Target | SAGE article | SAGE mine | GCN article | GCN mine |
+|---|---|---|---|---|
+| DSP | 15.18 | 17.66 | 16.31 | 19.01 |
+| LUT | 14.01 | 48.82 | 16.49 | 62.38 |
+| FF | 17.11 | 51.96 | 21.27 | 57.82 |
+| CP | 6.12 | 6.67 | 6.12 | 6.79 |
+
+- DSP and CP are close to the article. LUT and FF were not reproduced.
+- GraphSAGE has a lower error than GCN on all four targets (CP almost equal).
+
+## 2026-12-05 - Step 7: looked into the LUT and FF difference
+
+- LUT labels range from 0.001 to 11.5 and FF from 0.002 to 17.3 (I found no stated unit).
+  Training minimises the squared error, so very small values count little in training
+  but a lot in a percentage error.
+- LUT and FF: the smallest fifth of test programs has a mean error of about 200 to 270 %
+  and gives 83 to 87 % of the total error. The median error is 7.6 to 10.1 %.
+  Details: `results/error_by_target_size.txt` (made by `repro/summarise_results.py`).
+- The authors' code reports RMSE; I found no MAPE calculation in it. I do not know how the
+  article treated very small values, so the cause of the gap to the article is not proven.
+- Zero labels are left out of MAPE (percentage error is undefined). No other values were
+  removed.

@@ -36,7 +36,15 @@ python -m venv .venv
 
 Then, in two separate windows:
 
-```powershell
-.\repro\run_queue.ps1 -Lane A
-.\repro\run_queue.ps1 -Lane B
+```
+pwsh -ExecutionPolicy Bypass -File .\repro\run_queue.ps1 -Lane A
+pwsh -ExecutionPolicy Bypass -File .\repro\run_queue.ps1 -Lane B
+```
+
+Without `-Part`, GraphSAGE and GCN are run. Add `-Part pooling` for the additional
+experiment or `-Part rgcn` for RGCN. After the main runs, compare with the article
+(prediction only):
+
+```
+.\.venv\Scripts\python.exe repro\summarise_results.py
 ```

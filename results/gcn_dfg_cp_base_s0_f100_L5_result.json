@@ -1,0 +1,21 @@
+{
+  "model": "gcn",
+  "graphs": "dfg",
+  "target": "cp",
+  "approach": "base",
+  "epochs": 50,
+  "seed": 0,
+  "train_fraction": 1.0,
+  "layers": 5,
+  "pooling": "sum",
+  "hidden": 300,
+  "batch_size": 32,
+  "threads": 2,
+  "out": "../results",
+  "best_epoch": 50,
+  "test_mape": 6.791199304342207,
+  "test_mae": 0.42988676026027073,
+  "test_rmse": 0.6743865452149803,
+  "test_zero_targets_excluded": 39,
+  "test_n": 1912
+}
