@@ -37,6 +37,6 @@ python -m venv .venv
 Then, in two separate windows:
 
 ```powershell
-.eproun_queue.ps1 -Lane A
-.eproun_queue.ps1 -Lane B
+.\repro\run_queue.ps1 -Lane A
+.\repro\run_queue.ps1 -Lane B
 ```
