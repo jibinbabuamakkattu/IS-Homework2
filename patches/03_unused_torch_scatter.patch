@@ -1,0 +1,12 @@
+diff --git a/GNN/gnn.py b/GNN/gnn.py
+index 883bc9b..6050aff 100644
+--- a/GNN/gnn.py
++++ b/GNN/gnn.py
+@@ -7,7 +7,6 @@ from torch.nn import Sequential, ReLU, Linear, ModuleList
+ 
+ from conv import GNN_node, GNN_node_Virtualnode
+ 
+-from torch_scatter import scatter_mean
+ 
+ class GNN(torch.nn.Module):
+ 
