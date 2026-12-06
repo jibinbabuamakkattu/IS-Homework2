@@ -88,3 +88,27 @@ installing another package (`patches/03`).
   article treated very small values, so the cause of the gap to the article is not proven.
 - Zero labels are left out of MAPE (percentage error is undefined). No other values were
   removed.
+
+## 2026-12-06 - Step 8: additional experiment, graph pooling (GraphSAGE, DSP and CP)
+
+- The article says "sum or mean pooling" and shows no comparison. Same setting as the main
+  runs (50 epochs, seed 0), only the pooling changed. Sum = the main runs.
+- Problem: Windows restarted itself for an update at 02:31 and stopped the last run
+  (CP, max pooling, after epoch 46 of 50). Solution: the same command was started again; the
+  run continued from the saved epoch 46 and finished.
+- Test results:
+
+| Target | Pooling | MAPE % | RMSE | Best epoch |
+|---|---|---|---|---|
+| DSP | sum | 17.66 | 2.077 | 41 |
+| DSP | mean | 20.59 | 2.523 | 38 |
+| DSP | max | 64.03 | 7.216 | 48 |
+| CP | sum | 6.67 | 0.672 | 47 |
+| CP | mean | 6.66 | 0.666 | 37 |
+| CP | max | 14.57 | 1.292 | 36 |
+
+- Sum is best for DSP. Sum and mean are practically equal for CP (6.67 and 6.66). Max is
+  clearly worst for both. Only one seed was run, so the variation between runs was not measured.
+- Possible reason (not tested): DSP is a count of units, which a sum of node contributions can
+  follow, while max keeps only the largest node value. The DSP max run had its best epoch at 48
+  of 50, so it may not have finished learning.

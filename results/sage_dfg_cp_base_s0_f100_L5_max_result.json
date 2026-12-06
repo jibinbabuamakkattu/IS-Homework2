@@ -1,0 +1,21 @@
+{
+  "model": "sage",
+  "graphs": "dfg",
+  "target": "cp",
+  "approach": "base",
+  "epochs": 50,
+  "seed": 0,
+  "train_fraction": 1.0,
+  "layers": 5,
+  "pooling": "max",
+  "hidden": 300,
+  "batch_size": 32,
+  "threads": 2,
+  "out": "../results",
+  "best_epoch": 36,
+  "test_mape": 14.567691434962535,
+  "test_mae": 1.0818892401257318,
+  "test_rmse": 1.292216590711572,
+  "test_zero_targets_excluded": 39,
+  "test_n": 1912
+}
