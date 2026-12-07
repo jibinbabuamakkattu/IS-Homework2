@@ -127,3 +127,6 @@ installing another package (`patches/03`).
   `torch.set_flush_denormal(True)`.
 - Solution: that line was added to `repro/run_experiment.py`; the RGCN runs were resumed.
   The earlier RGCN epochs ran without it, and so did all GraphSAGE and GCN runs.
+- Effect on results, checked: from the same saved DSP model, 20 training batches with and
+  without flushing (same random seed) gave identical predictions for all 1912 test programs
+  (MAPE 16.79959 % both times). This covers 20 batches, not a whole training run.
