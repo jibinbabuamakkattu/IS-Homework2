@@ -12,6 +12,29 @@ Reproducing experiments from a scientific article: predicting FPGA resource use
   (MIT licence), commit `d751eb9349f2bf3671046a158004fd0500469e3b`.
   Only the `GNN` folder is downloaded, into `code/`. It is not copied here.
 
+## Results
+
+Graph-level regression on the DFG dataset; 50 epochs, one seed, CPU only.
+Test error (MAPE, %), shown as article (Table 2) / this reproduction:
+
+| Target | GraphSAGE | GCN | RGCN |
+|---|---|---|---|
+| DSP | 15.18 / 17.66 | 16.31 / 19.01 | 13.27 / 16.83 |
+| CP | 6.12 / 6.67 | 6.12 / 6.79 | 6.14 / 6.80 |
+| LUT | 14.01 / 48.82 | 16.49 / 62.38 | 13.03 / 59.00 |
+| FF | 17.11 / 51.96 | 21.27 / 57.82 | 15.09 / 47.79 |
+
+DSP and CP are close to the article. LUT and FF were not reproduced: designs with very
+small true values cause over 80 % of that error (`results/error_by_target_size.txt`).
+
+Additional experiment, not shown in the article: graph pooling with GraphSAGE (MAPE, %).
+
+| Pooling | DSP | CP |
+|---|---|---|
+| sum | 17.66 | 6.67 |
+| mean | 20.59 | 6.66 |
+| max | 64.03 | 14.57 |
+
 ## What is here
 
 | Path | Content |
