@@ -130,3 +130,22 @@ installing another package (`patches/03`).
 - Effect on results, checked: from the same saved DSP model, 20 training batches with and
   without flushing (same random seed) gave identical predictions for all 1912 test programs
   (MAPE 16.79959 % both times). This covers 20 batches, not a whole training run.
+
+## 2026-12-07 - Step 10: RGCN results
+
+- All four RGCN runs finished (DSP and LUT by 17:27, FF and CP by 17:41). Flushing of tiny
+  numbers was active for DSP from epoch 25, FF from epoch 24, and all of LUT and CP.
+- One epoch in each queue took 4480 s: the Windows power log shows the laptop in standby from
+  about 15:26 to 16:31. Training continued afterwards.
+- Test MAPE in %, article = Table 2, DFG:
+
+| Target | Article | Mine |
+|---|---|---|
+| DSP | 13.27 | 16.83 |
+| LUT | 13.03 | 59.00 |
+| FF | 15.09 | 47.79 |
+| CP | 6.14 | 6.80 |
+
+- Of my three models, RGCN is best for DSP and FF, but not for LUT (GraphSAGE 48.82) or CP
+  (GraphSAGE 6.67, all three within 0.13). The article's advantage of RGCN was therefore only
+  partly reproduced (one seed each).

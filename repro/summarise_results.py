@@ -27,6 +27,7 @@ TARGETS = ["dsp", "lut", "ff", "cp"]
 ARTICLE = {
     "sage": {"dsp": 15.18, "lut": 14.01, "ff": 17.11, "cp": 6.12},
     "gcn": {"dsp": 16.31, "lut": 16.49, "ff": 21.27, "cp": 6.12},
+    "rgcn": {"dsp": 13.27, "lut": 13.03, "ff": 15.09, "cp": 6.14},
 }
 RESULTS = R.HERE.parent / "results"
 

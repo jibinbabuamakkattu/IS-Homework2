@@ -10,6 +10,12 @@ gcn dsp: mean error 19.01 % (saved run: 19.01 %), median error 12.39 %, zero val
     fifth 3: true values 6 to 12   mean error   16.95 %   share of all error  17.8 %
     fifth 4: true values 12 to 19   mean error    9.53 %   share of all error  10.0 %
     fifth 5: true values 19 to 85   mean error    8.80 %   share of all error   9.3 %
+rgcn dsp: mean error 16.83 % (saved run: 16.83 %), median error 10.77 %, zero values left out: 300
+    fifth 1: true values 1 to 3   mean error   29.87 %   share of all error  35.6 %
+    fifth 2: true values 3 to 6   mean error   23.29 %   share of all error  27.7 %
+    fifth 3: true values 6 to 12   mean error   14.25 %   share of all error  16.9 %
+    fifth 4: true values 12 to 19   mean error    8.72 %   share of all error  10.4 %
+    fifth 5: true values 19 to 85   mean error    7.96 %   share of all error   9.4 %
 sage lut: mean error 48.82 % (saved run: 48.82 %), median error 7.57 %, zero values left out: 0
     fifth 1: true values 0.001 to 0.418   mean error  207.53 %   share of all error  85.1 %
     fifth 2: true values 0.419 to 0.95   mean error   14.55 %   share of all error   6.0 %
@@ -22,6 +28,12 @@ gcn lut: mean error 62.38 % (saved run: 62.38 %), median error 9.17 %, zero valu
     fifth 3: true values 0.952 to 1.665   mean error   11.14 %   share of all error   3.6 %
     fifth 4: true values 1.667 to 3.226   mean error    9.26 %   share of all error   3.0 %
     fifth 5: true values 3.233 to 10.23   mean error    6.27 %   share of all error   2.0 %
+rgcn lut: mean error 59.00 % (saved run: 59.00 %), median error 11.04 %, zero values left out: 0
+    fifth 1: true values 0.001 to 0.418   mean error  245.03 %   share of all error  83.2 %
+    fifth 2: true values 0.419 to 0.95   mean error   20.78 %   share of all error   7.1 %
+    fifth 3: true values 0.952 to 1.665   mean error   14.28 %   share of all error   4.8 %
+    fifth 4: true values 1.667 to 3.226   mean error    8.72 %   share of all error   3.0 %
+    fifth 5: true values 3.233 to 10.23   mean error    5.78 %   share of all error   2.0 %
 sage ff: mean error 51.96 % (saved run: 51.96 %), median error 8.76 %, zero values left out: 39
     fifth 1: true values 0.002 to 0.629   mean error  216.80 %   share of all error  83.5 %
     fifth 2: true values 0.631 to 1.305   mean error   14.92 %   share of all error   5.7 %
@@ -34,6 +46,12 @@ gcn ff: mean error 57.82 % (saved run: 57.82 %), median error 10.08 %, zero valu
     fifth 3: true values 1.305 to 2.068   mean error   11.02 %   share of all error   3.8 %
     fifth 4: true values 2.07 to 3.912   mean error   10.78 %   share of all error   3.7 %
     fifth 5: true values 3.936 to 15.73   mean error    7.29 %   share of all error   2.5 %
+rgcn ff: mean error 47.79 % (saved run: 47.79 %), median error 9.70 %, zero values left out: 39
+    fifth 1: true values 0.002 to 0.629   mean error  194.80 %   share of all error  81.6 %
+    fifth 2: true values 0.631 to 1.305   mean error   17.13 %   share of all error   7.2 %
+    fifth 3: true values 1.305 to 2.068   mean error   11.52 %   share of all error   4.8 %
+    fifth 4: true values 2.07 to 3.912   mean error    8.69 %   share of all error   3.6 %
+    fifth 5: true values 3.936 to 15.73   mean error    6.61 %   share of all error   2.8 %
 sage cp: mean error 6.67 % (saved run: 6.67 %), median error 3.76 %, zero values left out: 39
     fifth 1: true values 1.604 to 6.902   mean error   14.91 %   share of all error  44.7 %
     fifth 2: true values 6.904 to 8.064   mean error    5.93 %   share of all error  17.8 %
@@ -46,3 +64,9 @@ gcn cp: mean error 6.79 % (saved run: 6.79 %), median error 3.63 %, zero values 
     fifth 3: true values 8.064 to 8.434   mean error    3.20 %   share of all error   9.4 %
     fifth 4: true values 8.436 to 8.728   mean error    2.37 %   share of all error   7.0 %
     fifth 5: true values 8.728 to 13.38   mean error    6.16 %   share of all error  18.1 %
+rgcn cp: mean error 6.80 % (saved run: 6.80 %), median error 3.91 %, zero values left out: 39
+    fifth 1: true values 1.604 to 6.902   mean error   16.64 %   share of all error  49.0 %
+    fifth 2: true values 6.904 to 8.064   mean error    6.34 %   share of all error  18.7 %
+    fifth 3: true values 8.064 to 8.434   mean error    3.79 %   share of all error  11.2 %
+    fifth 4: true values 8.436 to 8.728   mean error    2.63 %   share of all error   7.7 %
+    fifth 5: true values 8.728 to 13.38   mean error    4.57 %   share of all error  13.4 %
