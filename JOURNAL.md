@@ -112,3 +112,18 @@ installing another package (`patches/03`).
 - Possible reason (not tested): DSP is a count of units, which a sum of node contributions can
   follow, while max keeps only the largest node value. The DSP max run had its best epoch at 48
   of 50, so it may not have finished learning.
+
+## 2026-12-07 - Step 9: RGCN training became about 7 times slower
+
+- RGCN epochs took about 270 to 350 s, then about 1750 to 2150 s from around epoch 8, in both
+  queues. Starting the runs again (resume) did not help.
+- Checked: laptop on mains power, 4.6 GB RAM free, processor at normal speed, no thermal limit.
+  A first guess (Windows lowering power while unattended) was wrong.
+- Cause: the saved RGCN models held many subnormal numbers (about 21 000 weights and 117 000
+  optimiser momentum values), which this CPU processes very slowly. The GraphSAGE model that
+  was checked has none. RGCN is the only one of the three trained with weight decay (1e-5);
+  that this produces the tiny numbers is my assumption, not tested.
+- Test from the saved DSP model: 5.06 s per batch before, 0.60 s with
+  `torch.set_flush_denormal(True)`.
+- Solution: that line was added to `repro/run_experiment.py`; the RGCN runs were resumed.
+  The earlier RGCN epochs ran without it, and so did all GraphSAGE and GCN runs.

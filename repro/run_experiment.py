@@ -84,6 +84,9 @@ def main():
     a = ap.parse_args()
 
     os.chdir(GNN_DIR)
+    # Treat subnormal numbers (below about 1e-38) as zero. Without this, RGCN training became
+    # about 8 times slower on this CPU. Must be set before the first parallel computation.
+    torch.set_flush_denormal(True)
     torch.set_num_threads(a.threads)
     random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed)
 
